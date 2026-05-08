@@ -50,7 +50,17 @@ echo "============================"
 
 rm -rf device/xiaomi/spes/vendorsetup.sh
 echo "============================"
-echo "Removing vendorsetup file from spes tree. done ! Now starting Build envsetup"
+echo "Removing vendorsetup file from spes tree"
+echo "============================"
+
+rm -rf hardware/google/pixel/kernel_headers/Android.bp
+echo "============================"
+echo "Removing pixel headers to avoid conflicts"
+echo "============================"
+
+rm -rf hardware/lineage/compat/Android.bp
+echo "============================"
+echo "Removing hardware/lineage/compat to avoid conflicts. done ! Now starting Build envsetup"
 echo "============================"
 
 # Set up build environment
