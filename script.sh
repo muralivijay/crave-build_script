@@ -6,17 +6,20 @@ echo "=================="
 echo "Repo init success"
 echo "=================="
 
-#local_manifest
-git clone https://github.com/muralivijay/crave-local_manifest.git -b 13.0-X01BD .repo/local_manifests
-echo "============================"
-echo "Local manifest clone success"
-echo "============================"
-
 #Sync
 /opt/crave/resync.sh
 echo "============="
 echo "Sync success"
 echo "============="
+
+#local_manifest
+git clone https://github.com/muralivijay/android_device_asus_X01BD-4.19.git -b 13.0 device/asus/X01BD
+git clone https://github.com/muralivijay/android_device_asus_sdm660-common-4.19.git -b 13.0 device/asus/sdm660-common
+git clone https://github.com/muralivijay/proprietary_vendor_asus-4.19.git -b 13.0 vendor/asus
+git clone https://github.com/muralivijay/android_kernel_asus_sdm660-4.19.git -b Ratibor-Rebased-Murali kernel/asus/sdm660-common
+echo "============================"
+echo "Clone X01BD Resources done"
+echo "============================"
 
 # Export
 export BUILD_USERNAME=muralivijay
@@ -40,7 +43,7 @@ echo "====== cloned 4.19 msm8998 HALS ======="
 # Check keys before procced build
 if [ -d "vendor/extra" ]; then
     echo "✓ Keys found for sign build. Proceeding build..."
-    lunch lineage_X01BD-userdebug && mka clean && mka clobber && mka bacon
+    lunch lineage_X01BD-user && mka clean && mka clobber && mka bacon
 else
     echo "✗ Error: keys not found Directory 'vendor/extra'."
     echo "Stopping script execution."
