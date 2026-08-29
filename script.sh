@@ -30,7 +30,7 @@ echo "====== Envsetup Done ======="
 # Check keys before procced build
 if [ -d "vendor/lineage-priv" ]; then
     echo "✓ Keys found for sign build. Proceeding build..."
-    lunch lineage_spes-bp4a-user && mka clean && mka clobber && mka bacon
+    lunch lineage_spes-bp4a-user && mka bacon
 else
     echo "✗ Error: keys not found."
     echo "Stopping script execution."
