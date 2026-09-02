@@ -1,7 +1,7 @@
 rm -rf .repo/local_manifests/
 
 #repo init
-repo init -u https://github.com/crdroidandroid/android.git -b 16.0 --git-lfs --no-clone-bundle
+repo init --depth=1 -u https://github.com/crdroidandroid/android.git -b 16.0 --git-lfs --no-clone-bundle
 echo "=================="
 echo "Repo init success"
 echo "=================="
